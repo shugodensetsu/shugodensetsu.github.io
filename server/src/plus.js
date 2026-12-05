@@ -1,4 +1,4 @@
-/* DON!!でんプレミアム — payments through Stripe, served by the Worker at /v1/plus/* (D1 binding "DB", secret STRIPE_SECRET_KEY).
+/* 酒GO!!プレミアム — payments through Stripe, served by the Worker at /v1/plus/* (D1 binding "DB", secret STRIPE_SECRET_KEY).
    The app has no accounts. A purchase is reached with its restore code (復元コード, e.g. DON-7KQ4-M2XP-9HTA), made before
    checkout and kept on the phone that pays. Premium is on for ONE device at a time:
    - the device that paid, or the latest device that entered the code (引き継ぎ), holds a device key (a random number made
@@ -23,9 +23,9 @@
 const ORIGINS = ['https://shugodensetsu.github.io'];
 const APP = 'https://shugodensetsu.github.io/';
 const PLANS = {
-  year: { key: 'don_plus_year', amount: 2400, name: 'DON!!でんプレミアム 年額プラン', interval: 'year' },
-  month: { key: 'don_plus_month', amount: 480, name: 'DON!!でんプレミアム 月額プラン', interval: 'month' },
-  pass: { key: 'don_plus_pass', amount: 240, name: 'DON!!でんプレミアム 24時間パス' },
+  year: { key: 'don_plus_year', amount: 2400, name: '酒GO!!プレミアム 年額プラン', interval: 'year' },
+  month: { key: 'don_plus_month', amount: 480, name: '酒GO!!プレミアム 月額プラン', interval: 'month' },
+  pass: { key: 'don_plus_pass', amount: 240, name: '酒GO!!プレミアム 24時間パス' },
 };
 const isLive = env => /^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY || '');
 const PASS_MS = 24 * 3600e3;
@@ -109,7 +109,7 @@ async function portalConfig(env) {
   const list = await stripe(env, 'GET', 'billing_portal/configurations', { is_default: 'true', limit: 1 });
   if (list.data && list.data[0]) return (portalConf = list.data[0].id);
   const made = await stripe(env, 'POST', 'billing_portal/configurations', {
-    business_profile: { headline: 'DON!!でんプレミアム', privacy_policy_url: APP + 'privacy.html', terms_of_service_url: APP + 'terms.html' },
+    business_profile: { headline: '酒GO!!プレミアム', privacy_policy_url: APP + 'privacy.html', terms_of_service_url: APP + 'terms.html' },
     default_return_url: APP,
     features: {
       subscription_cancel: { enabled: 'true', mode: 'at_period_end' },

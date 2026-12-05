@@ -40,6 +40,7 @@ function boot(data) {
   else if (want === 'editor' || want === 'setup') showScreen(want);
   else showScreen('title');
   installSync();
+  if (!ageOk()) ageAsk(false);
   FXC.size();
   plusBoot();   /* back from paying (Stripe), or a premium that may have renewed / ended */
 }

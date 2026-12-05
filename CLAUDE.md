@@ -1,4 +1,4 @@
-# DON!!でんパーティー — rules for working on this repository
+# 酒GO!!伝説 — rules for working on this repository
 
 ## Absolute rule: nothing ever scrolls
 

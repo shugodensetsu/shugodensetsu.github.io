@@ -2,14 +2,18 @@
 'use strict';
 
 /* ---------- the app's name, in one place ----------
-   The app was 「酒GO!!伝説」 until 2026-11; it is now 「DON!!でんパーティー」 (a party game, no 酒 in the name).
-   APP_NAME drives the page title, home-screen name, share texts, result picture and premium screen; src/build-app.js reads it
-   from this line for the manifest and the meta tags. Drawn by hand: the title logo (deck-template.html, .logo), the app icons
-   (src/icon.js) and the OGP picture (icons/og.jpg).
-   Kept as they are on purpose: the storage keys (sakego-*, nomige-*), the service worker cache names, the domain and the
-   Worker URL — renaming them would throw away what players have saved */
-const APP_NAME = 'DON!!でんパーティー';
-const PLUS_NAME = 'DON!!でんプレミアム';
+   The app is 「酒GO!!伝説」 (it was 「DON!!でんパーティー」 for a few weeks in 2026-11, while ads were planned). To rename it:
+   1. change APP_NAME and PLUS_NAME here (the page title, home-screen name, share texts, result picture, premium screen follow;
+      src/build-app.js reads APP_NAME from this line for the manifest and the meta tags)
+   2. by hand, because they are drawings or wording rather than the name:
+      - the title logo (deck-template.html, .logo: one span per letter, animated) and the app icons (src/icon.js), the OGP picture
+      - 酒スロ: its name, the 「酒」 symbol and 「酒GO!!フリーズ」 (part-arcade.js)
+      - the age check wording (part-game.js, 「お酒の席で遊ぶ…」), privacy.html and terms.html, README.md, the dashboard (server/)
+      - for a lower store age rating, every mention of drinking: cards (deck.json) with 飲む/杯, the glass meter, 「+2杯」 amounts
+   3. keep as they are: the storage keys (sakego-*, nomige-*), the service worker cache names, the domain and the Worker URL —
+      renaming them would throw away what players have saved */
+const APP_NAME = '酒GO!!伝説';
+const PLUS_NAME = '酒GO!!プレミアム';
 
 /* ---------- page source, captured before anything renders (used to republish the page) ---------- */
 const SKELETON = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
@@ -27,7 +31,7 @@ const RO_CODES = ['not_writer', 'not_granted', 'consent_required', 'capability_d
 const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 /* app-linked effects a card can carry (chosen in the card editor; the game reacts to card.fx) */
-const CH_STAKE = '。クリアで回避、失敗でカードのDON数（範囲なら多い方・DON数なしなら1DON）';
+const CH_STAKE = '。クリアで回避、失敗でカードの杯数（範囲なら多い方・杯数なしなら1杯）';
 const FX_GROUPS = [
   ['チャレンジ（クリアで回避）', [
     ['ch_random', 'チャレンジ（ランダム）', 'アプリが7種類のミニゲームから1つ選ぶ' + CH_STAKE],
@@ -40,47 +44,47 @@ const FX_GROUPS = [
     ['ch_hilo', 'ハイ&ロー', '次のトランプが今より上か下かを3連続で当てる（同じ数はやり直し）' + CH_STAKE],
   ]],
   ['みんなで遊ぶ', [
-    ['bomb', '爆弾パス回し', 'お題に答えながらスマホを左隣へパス。爆発したときに持っていた人がカードのDON数（DON数なしなら1DON）'],
-    ['taru', '酒樽危機一髪', '引いた人から順番に、酒樽の穴へ剣を1本ずつ刺す。親父を飛ばした人がカードのDON数'],
-    ['wani', 'パクッとワニ', '引いた人から順番に、ワニの歯を1本ずつ押す。パクッとされた人がカードのDON数'],
-    ['mine', 'マインスイーパー', '引いた人から順番に、5×5のマスを1つずつ掘る（数字はとなりの地雷の数）。地雷を踏んだ人がカードのDON数'],
-    ['skull', 'ドクロめくり', '引いた人から順番に、伏せた16枚を好きな枚数めくって次の人へ（1枚以上）。ドクロを引いた人がカードのDON数（+1カードが出るたびに1DON増える）'],
-    ['balloon', '風船パンク', '引いた人から順番に、風船へ空気を1〜3回入れて次へ。割った人がカードのDON数'],
-    ['champ', 'シャンパン振り', '引いた人から順番に、シャンパンを1〜5回振って次へ。栓を飛ばした人がカードのDON数'],
+    ['bomb', '爆弾パス回し', 'お題に答えながらスマホを左隣へパス。爆発したときに持っていた人がカードの杯数（杯数なしなら1杯）'],
+    ['taru', '酒樽危機一髪', '引いた人から順番に、酒樽の穴へ剣を1本ずつ刺す。親父を飛ばした人がカードの杯数'],
+    ['wani', 'パクッとワニ', '引いた人から順番に、ワニの歯を1本ずつ押す。パクッとされた人がカードの杯数'],
+    ['mine', 'マインスイーパー', '引いた人から順番に、5×5のマスを1つずつ掘る（数字はとなりの地雷の数）。地雷を踏んだ人がカードの杯数'],
+    ['skull', 'ドクロめくり', '引いた人から順番に、伏せた16枚を好きな枚数めくって次の人へ（1枚以上）。ドクロを引いた人がカードの杯数（+1カードが出るたびに1杯増える）'],
+    ['balloon', '風船パンク', '引いた人から順番に、風船へ空気を1〜3回入れて次へ。割った人がカードの杯数'],
+    ['champ', 'シャンパン振り', '引いた人から順番に、シャンパンを1〜5回振って次へ。栓を飛ばした人がカードの杯数'],
   ]],
   ['アプリの演出', [
     ['pick', '名前ルーレット', 'アプリのルーレットで1人を選び、その人の記録画面を開く'],
     ['tap', '早押し対決', '引いた人とランダムの人で、合図のあと画面タップの早押し'],
     ['hh', '天国と地獄（無料）', '引いた人が、特殊ルールの回数を使わずに天国と地獄を回せる'],
-    ['least', '一番少ない人に目印', '今いちばんDONが少ない人の席に目印を出す'],
-    ['last', '直前にくらった人に目印', '直前に記録された人の席に目印を出す'],
+    ['least', '一番少ない人に目印', '今いちばん飲んでいない人の席に目印を出す'],
+    ['last', '直前に飲んだ人に目印', '直前に記録された人の席に目印を出す'],
   ]],
   ['道具をアプリで（本物の道具で遊んでもOK）', [
-    ['chinchiro', 'チンチロ', '全員が順番にお椀へサイコロ3個を振り、いちばん弱い役の人がカードのDON数（同じなら全員）。ピンゾロが出たら×5、ゾロ目×3、シゴロ・ヒフミ×2（いくつも出たら掛け算）'],
-    ['dice', 'サイコロ勝負', '名前の出てくる2人がお椀にサイコロを1個ずつ振り、小さい目の方がカードのDON数（同じなら両方）'],
-    ['cards', 'トランプ勝負', '名前の出てくる2人がトランプを1枚ずつ引き、低い方（A=1）がカードのDON数（同じなら両方）'],
-    ['indian', 'インディアンポーカー', '2人にトランプを配り、順番に相手のカードだけを見てから、引き直すか決めて勝負。低い方がカードのDON数（JOKERが出たら2人とも）'],
-    ['darts', 'ダーツ勝負', '本物そっくりのダーツボードに1本ずつ投げ、得点の低い方がカードのDON数（トリプル3倍・ダブル2倍・ブル50点、同点なら両方）'],
+    ['chinchiro', 'チンチロ', '全員が順番にお椀へサイコロ3個を振り、いちばん弱い役の人がカードの杯数（同じなら全員）。ピンゾロが出たら×5、ゾロ目×3、シゴロ・ヒフミ×2（いくつも出たら掛け算）'],
+    ['dice', 'サイコロ勝負', '名前の出てくる2人がお椀にサイコロを1個ずつ振り、小さい目の方がカードの杯数（同じなら両方）'],
+    ['cards', 'トランプ勝負', '名前の出てくる2人がトランプを1枚ずつ引き、低い方（A=1）がカードの杯数（同じなら両方）'],
+    ['indian', 'インディアンポーカー', '2人にトランプを配り、順番に相手のカードだけを見てから、引き直すか決めて勝負。低い方がカードの杯数（JOKERが出たら2人とも）'],
+    ['darts', 'ダーツ勝負', '本物そっくりのダーツボードに1本ずつ投げ、得点の低い方がカードの杯数（トリプル3倍・ダブル2倍・ブル50点、同点なら両方）'],
   ]],
   ['手札に入る券', [
-    ['safe', 'セーフ券', '引いた人の手札へ。DONの対象になったとき1回だけ回避'],
+    ['safe', 'セーフ券', '引いた人の手札へ。飲む対象になったとき1回だけ回避'],
     ['givesafe', 'セーフ券を渡す', '引いた人が選んだ人の手札にセーフ券を入れる'],
-    ['push', '押し付け券', '引いた人の手札へ。次にくらうとき、そのDONを好きな人に押し付けられる（相手は使うときに選ぶ）'],
+    ['push', '押し付け券', '引いた人の手札へ。次に飲むとき、その量を好きな人に押し付けられる（相手は使うときに選ぶ）'],
     ['heavenpass', '天国パス', '天国と地獄で地獄マスを1回だけ天国にできる'],
-    ['freecospa', 'コスパ無料券', '次のコスパの前払い1DONが不要になる'],
-    ['rest', '休憩券（最多の人へ）', '今いちばんDONが多い人の手札に休憩券（1回回避）'],
+    ['freecospa', 'コスパ無料券', '次のコスパの前払い1杯が不要になる'],
+    ['rest', '休憩券（最多の人へ）', '今いちばん飲んでいる人の手札に休憩券（1回回避）'],
   ]],
-  ['次にくらう人への効果', [
-    ['x2next', '次の人2倍', '次にくらう人の量を2倍にする'],
-    ['halfnext', '次の人半分', '次にくらう人の量を半分にする'],
+  ['次に飲む人への効果', [
+    ['x2next', '次の人2倍', '次に飲む人の量を2倍にする'],
+    ['halfnext', '次の人半分', '次に飲む人の量を半分にする'],
   ]],
   ['継続中の効果（「継続」の入力が必要）', [
-    ['half', 'DON半分', '継続しているあいだ、引いた人のDONが半分'],
+    ['half', '飲む量半分', '継続しているあいだ、引いた人の飲む量が半分'],
     ['nodouble', '倍倍無効', '継続しているあいだ、引いた人は倍倍FIGHT！で倍にされない'],
-    ['mate', 'インシュメイト（一緒にくらう）', '引いた人が1人を指名。継続しているあいだ、どちらかがくらうと、もう片方にも同じ量を自動で記録'],
+    ['mate', 'インシュメイト（一緒に飲む）', '引いた人が1人を指名。継続しているあいだ、どちらかが飲むと、もう片方にも同じ量を自動で記録'],
   ]],
   ['その他', [
-    ['swap', '記録の入れ替え', '引いた人と、選んだ人のDON数を入れ替える'],
+    ['swap', '記録の入れ替え', '引いた人と、選んだ人の杯数を入れ替える'],
     ['endrule', 'ルールを終わらせる', '場に残っている継続カードを1枚終わらせる'],
   ]],
 ];
@@ -101,35 +105,37 @@ function timerOf(c) {
 }
 function fmtSec(s) { return s >= 60 && s % 60 === 0 ? s / 60 + '分' : s + '秒'; }
 
-/* who drinks when a card is drawn. Picked in the card editor (「くらう人の決め方」); empty = worked out from the text.
+/* who drinks when a card is drawn. Picked in the card editor (「飲む人の決め方」); empty = worked out from the text.
    auto / all / others / least / last: the app knows who, and records it by itself when the card is closed.
-   pick: someone names people (指名画面). judge: decided by playing (「誰がくらう？」画面). app: the app's mini game decides. none: nobody now. */
+   pick: someone names people (指名画面). judge: decided by playing (「誰が飲む？」画面). app: the app's mini game decides. none: nobody now. */
 const DRINK_OPTS = [
-  ['auto', '書かれた人がくらう（自動で記録）'],
-  ['all', '全員がくらう（自動で記録）'],
+  ['auto', '書かれた人が飲む（自動で記録）'],
+  ['all', '全員が飲む（自動で記録）'],
   ['others', '引いた人以外の全員（自動で記録）'],
   ['pick', '指名して決める（指名画面が出る）'],
-  ['judge', '遊んだ結果で決まる（「誰がくらう？」画面が出る）'],
-  ['none', 'このカードではくらわない'],
+  ['judge', '遊んだ結果で決まる（「誰が飲む？」画面が出る）'],
+  ['none', 'このカードでは飲まない'],
 ];
 const DRINK_INFO = Object.fromEntries(DRINK_OPTS);
 const DRINK_SHORT = { auto: '自動で記録', all: '全員を自動で記録', others: '引いた人以外を自動で記録', least: '少ない人を自動で記録', last: '直前の人を自動で記録',
-  pick: '指名画面', judge: '誰がくらう？画面', app: 'ミニゲームの結果で記録', none: 'くらわない' };
+  pick: '指名画面', judge: '誰が飲む？画面', app: 'ミニゲームの結果で記録', none: '飲まない' };
 const D_TAG = '\\{(?:引いた人|ランダム|左隣|右隣)\\}';
-const D_END = '[。！!]*$';
-/* 2026-11: the penalty unit became 「DON」 (it was 「杯」, with グイ/飲む). Card texts written the old way — a deck saved on the
-   device, a card typed from memory — are read through this, so 「{左隣}は1杯グイ」 still means {左隣}は1DON */
-function donText(t) {
-  if (t == null) return t;
-  return String(t).replace(/杯数/g, 'DON数')
-    .replace(/(\d+(?:\.\d+)?)杯(ずつ)?(?:グイ|飲む|飲み|飲んで)?/g, '$1DON$2').replace(/グイ/g, '1DON').replace(/(?<![乾一])杯/g, 'DON');
+/* 2026-12: back to 「杯」 after a few weeks of the penalty being called 「DON」. A card written the DON way — a deck saved on the
+   device then, a card typed from memory — reads as the 杯 wording: 「{左隣}は1DON」 → 「{左隣}は1杯グイ」 */
+function haiText(t) {
+  if (t == null || !/DON/.test(String(t))) return t;
+  return String(t).replace(/DON数/g, '杯数').replace(/DONが(多|少)/g, '杯数が$1')
+    .replace(/(\d+(?:\.\d+)?)DON(ずつ)?(?=[。！!]*$)/g, '$1杯$2グイ')
+    .replace(/(\d+(?:\.\d+)?)DON/g, '$1杯').replace(/DONを?くらう/g, '飲む').replace(/DON/g, '杯')
+    .replace(/でハイタッチして/g, 'で乾杯して');
 }
+const D_END = '(?:グイ|飲む|飲み)?[。！!]*$';
 function guessDrink(text) {
-  const t = donText(String(text || '').replace(/\s+/g, ''));
-  if (new RegExp('^全員(?:で|に|が)?\\d+DON(?:ずつ)?' + D_END).test(t)) return 'all';
-  if (new RegExp('^' + D_TAG + '以外の全員[がは]?\\d+DON(?:ずつ)?' + D_END).test(t)) return 'others';
-  if (new RegExp('^' + D_TAG + 'が[1-3１-３]人を指名(?:。その(?:[1-3１-３]人|人)[がは]\\d+DON(?:ずつ)?|し、一緒に\\d+DONずつ)' + D_END).test(t)) return 'pick';
-  if (new RegExp('^' + D_TAG + '(?:と' + D_TAG + ')*(?:は|が|で乾杯して|でハイタッチして|で)\\d+DON(?:ずつ)?' + D_END).test(t)) return 'auto';
+  const t = haiText(String(text || '').replace(/\s+/g, ''));
+  if (new RegExp('^全員で?(?:\\d+杯)?(?:ずつ)?' + D_END).test(t) && /(グイ|飲)/.test(t)) return 'all';
+  if (new RegExp('^' + D_TAG + '以外の全員[がは]?(?:\\d+杯)?(?:ずつ)?' + D_END).test(t)) return 'others';
+  if (new RegExp('^' + D_TAG + 'が[1-3１-３]人を指名(?:。その(?:[1-3１-３]人|人)[がは]\\d+杯(?:ずつ)?|し、一緒に\\d+杯ずつ)' + D_END).test(t)) return 'pick';
+  if (new RegExp('^' + D_TAG + '(?:と' + D_TAG + ')*(?:は|が|で乾杯して|で)\\d+杯(?:ずつ)?' + D_END).test(t) && /(グイ|飲)/.test(t)) return 'auto';
   return 'judge';
 }
 /* app versions of real-world tools (dice, cards …): set as an app effect, or read from the text of a card left on 「自動で判定」 */
@@ -206,16 +212,6 @@ const APP_DECK_KEY = 'sakego-deck';
 /* built-in cards that were rewritten later: a deck saved on the device still has the old wording, so it is updated too —
    only while that card is exactly the old text (a card the user changed themselves is left alone) */
 const DECK_FIXES = [
-  /* 2026-11-17: toasts, glasses and the butler came back after one day of drink-free wording */
-  [11, '{引いた人}と{ランダム}でハイタッチして1DONずつ', '{引いた人}と{ランダム}で乾杯して1DONずつ'],
-  [90, '全員セーフ。{引いた人}の音頭でハイタッチして次へ', '全員セーフ。{引いた人}の音頭で乾杯だけして次へ'],
-  [44, '{引いた人}が1人を「執事」に指名。{引いた人}が手を挙げたら「はい、ご主人さま」と返事すること。忘れたら1DON', '{引いた人}が1人を「執事」に指名。{引いた人}のグラスが空いたら注ぐこと。忘れたら1DON'],
-  [71, 'コップを置くときは2回トントンする。忘れたら1DON', 'グラスを置くときは2回トントンする。忘れたら1DON'],
-  [73, '利き手でコップを持ったら1DON', '利き手でグラスを持ったら1DON'],
-  [64, '{引いた人}が{ランダム}の好きな食べ物を当てる。外したら{引いた人}が1DON', '{引いた人}が{ランダム}の好きなお酒を当てる。外したら{引いた人}が1DON'],
-  [96, '{引いた人}は好きな人に肩をもんでもらえる。このターンはセーフ', '{引いた人}は好きな人に肩をもんでもらえる'],
-  [114, '{引いた人}から順番に「樽危機一髪」。樽の穴に剣を1本ずつ刺して、親父を飛ばした人が2DON', '{引いた人}から順番に「酒樽危機一髪」。樽の穴に剣を1本ずつ刺して、親父を飛ばした人が2DON'],
-  [119, '{引いた人}から順番に「炭酸ボトル振り」。1〜5回振って次の人へ。栓を飛ばした人が2DON', '{引いた人}から順番に「シャンパン振り」。1〜5回振って次の人へ。栓を飛ばした人が2DON'],
   [56, 'ここから30秒、全員しゃべったら負け。最初に声を出した人が2杯', 'ここから30秒、{引いた人}以外の全員が{引いた人}のマネをする。マネできなかった人が2杯（判定は{引いた人}）'],
   [106, '{引いた人}は「数字タッチ」に挑戦。1〜9を5秒以内に順番どおりタッチできたら回避。お手つきか時間切れで1杯', '{引いた人}は「数字タッチ」に挑戦。1〜9を3秒以内に順番どおりタッチできたら回避。お手つきか時間切れで1杯'],
   [87, '{引いた人}は次に飲むとき、その量を{ランダム}に押し付けられる', '{引いた人}は次に飲むとき、その量を好きな人に押し付けられる'],
@@ -226,6 +222,21 @@ const DECK_FIXES = [
   [62, '{引いた人}と{ランダム}でインディアンポーカー。負けた方がグイ JOKERは2人ともグイ', '{引いた人}と{ランダム}でインディアンポーカー。負けた方がグイ。JOKERが出たら2人ともグイ'],
   [71, 'グラスを置くときは2回トントンする。 忘れたら1杯', 'グラスを置くときは2回トントンする。忘れたら1杯'],
 ];
+/* 2026-12, DON → 杯: the built-in cards as they read in the DON weeks (id → [[text, note] …], from src/deck-don.json by the build).
+   A saved deck's built-in card still in one of those wordings takes the card as shipped now; anything else written with DON —
+   the player's own cards — is put into the 杯 wording (haiText). Once per device. */
+const DECK_DON = __DECK_DON__;
+const HAI_KEY = 'sakego-deck-hai';
+function haiDeck(d) {
+  let base = null;
+  try { base = JSON.parse($('deck-data').textContent); } catch (_) { base = null; }
+  d.cards.forEach(c => {
+    if (!c) return;
+    const was = DECK_DON[c.id] || [], b = base && base.cards.find(x => x.id === c.id);
+    if (b && was.some(([t]) => t === c.text)) c.text = b.text; else c.text = haiText(c.text);
+    if (b && c.note != null && was.some(([, n]) => n != null && n === c.note)) c.note = b.note; else c.note = haiText(c.note);
+  });
+}
 /* the same for a card's small note */
 const NOTE_FIXES = [
   [108, '1杯を選んだら、そのまま{引いた人}の席から記録。挑むなら「チャレンジ抽選！」を押す', '「素直に1杯飲む」を押すと、そのまま記録。挑むなら「チャレンジ抽選！」を押す'],
@@ -238,31 +249,15 @@ const DECK_DROPS = [
 /* built-in cards added later: put into a deck saved on the device once (a card the user then deletes stays deleted) */
 const DECK_ADDS = [114, 115, 116, 117, 118, 119];
 const DECK_ADDS_KEY = 'sakego-deck-added';
-/* 2026-11, 杯 → DON: the built-in cards as they read before (id → [text, note]), so a saved deck's untouched cards take the new
-   wording; generated from src/deck-before-don.json by the build */
-const DECK_BEFORE_DON = __DECK_BEFORE_DON__;
-const DON_KEY = 'sakego-deck-don';
 function appDeck() {
   if (!IS_APP) return null;
   try {
     const d = JSON.parse(localStorage.getItem(APP_DECK_KEY) || 'null');
     if (!(d && Array.isArray(d.cards) && Array.isArray(d.categories))) return null;
+    if (localStorage.getItem(HAI_KEY) !== '1') { haiDeck(d); localStorage.setItem(APP_DECK_KEY, JSON.stringify(d)); localStorage.setItem(HAI_KEY, '1'); }
     DECK_FIXES.forEach(([id, from, to]) => d.cards.forEach(c => { if (c && c.id === id && c.text === from) c.text = to; }));
     NOTE_FIXES.forEach(([id, from, to]) => d.cards.forEach(c => { if (c && c.id === id && c.note === from) c.note = to; }));
     d.cards = d.cards.filter(c => !(c && DECK_DROPS.some(([id, text]) => c.id === id && c.text === text)));
-    if (localStorage.getItem(DON_KEY) !== '1') {
-      let base = null;
-      try { base = JSON.parse($('deck-data').textContent); } catch (_) { base = null; }
-      const now = new Map(base ? base.cards.map(c => [c.id, c]) : []);
-      d.cards.forEach(c => {
-        if (!c) return;
-        const was = DECK_BEFORE_DON[c.id], to = now.get(c.id);
-        if (was && to && c.text === was[0]) c.text = to.text; else c.text = donText(c.text);
-        if (was && to && (c.note || null) === (was[1] || null)) c.note = to.note; else if (c.note) c.note = donText(c.note);
-      });
-      localStorage.setItem(APP_DECK_KEY, JSON.stringify(d));
-      localStorage.setItem(DON_KEY, '1');
-    }
     let done = [];
     try { done = JSON.parse(localStorage.getItem(DECK_ADDS_KEY) || '[]'); } catch (_) { done = []; }
     const todo = DECK_ADDS.filter(id => !done.includes(id));

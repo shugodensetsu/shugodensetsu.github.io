@@ -241,7 +241,7 @@ PMX.gaka = {
     const caught = cur.res === 'caught';
     return head + '<div class="gk-end"><p class="gk-res ' + (caught ? 'ok' : 'ng') + ' ol">' + (caught ? '見破った！' : cur.res === 'guess' ? 'お題を当てて逆転！' : 'ニセ画伯の逃げ切り！') + '</p>' +
       '<p class="gk-ans">お題は <b>' + esc(w.w) + '</b> ・ ニセ画伯は ' + pmName(cur.f) + '</p></div>' + canvas +
-      '<p class="pm-ask">' + (caught ? esc(pname(cur.f)) + ' が1DON' : 'ニセ画伯以外の全員が1DON') + '</p>';
+      '<p class="pm-ask">' + (caught ? esc(pname(cur.f)) + ' が1杯' : 'ニセ画伯以外の全員が1杯') + '</p>';
   },
   dock() {
     const cur = G.cur;
@@ -450,7 +450,7 @@ function ogFrom(key, lv) {
 const ogCut = nm => telop('<b class="og-ip">IPPON!</b><small>' + esc(nm) + '</small>', 'ippon', 2600);
 function ogStatus(a, end) {
   if (a.r === 'ippon') return '<b>IPPON！</b>';
-  if (a.r != null) return '<b>' + a.r + '</b>点' + (a.r === 0 ? ' ・ スベった… <b>1DON</b>' : '');
+  if (a.r != null) return '<b>' + a.r + '</b>点' + (a.r === 0 ? ' ・ スベった… <b>1杯</b>' : '');
   return '<b>' + Math.min(OG_GOAL, ogSum(a)) + '</b> / 10点 ・ ' + ogLeftHTML(end);
 }
 function ogStart(i) { G.cur.at = i; G.cur.phase = 'judge'; G.cur.until = Date.now() + OG_JUDGE; SE.play('flip'); vibrate(15); pxSave('top'); ogArm(); }
@@ -525,7 +525,7 @@ function ogEndList() {
     '<span class="rp-bub">' + esc(a.t) + '</span>' + (a.r === 'ippon' ? '<span class="og-ippon">IPPON</span>' : '') + '<span class="rp-who" style="--p:' + pc(a.p) + '">' + esc(pname(a.p)) + (a.r === 0 ? '<small>スベった</small>' : '') + '</span></div></div>').join('');
 }
 PMX.reply = {
-  tag: '回答', hint: '合計<b>10点</b>で IPPON！ 0点の回答は <b>1DON</b>', intro: '<span class="tl-ic rp-tl"></span>大喜利グランプリ！<small>お題に答えて IPPON をねらえ</small>',
+  tag: '回答', hint: '合計<b>10点</b>で IPPON！ 0点の回答は <b>1杯</b>', intro: '<span class="tl-ic rp-tl"></span>大喜利グランプリ！<small>お題に答えて IPPON をねらえ</small>',
   poolWord: 'お題', poolUnit: '問', resCount: 'お題',
   pool: o => rpPool(o).length,
   stats: () => ({ best: 0, worst: 0 }),
@@ -702,7 +702,7 @@ PMX.mission = {
     const cur = G.cur;
     if (m.a === 'ans' && typeof m.ok === 'boolean' && cur.phase === 'accCheck' && cur.w === p && !cur.open) { cur.open = true; this.act(m.ok ? 'aok' : 'ang'); }
   },
-  tag: '', hint: 'ミッションを<b>しれっと</b>達成しよう。見破られたら <b>1DON</b>', intro: '<span class="tl-ic">' + EYE_SVG + '</span>しれっとミッション！<small>バレずに達成できる？</small>',
+  tag: '', hint: 'ミッションを<b>しれっと</b>達成しよう。見破られたら <b>1杯</b>', intro: '<span class="tl-ic">' + EYE_SVG + '</span>しれっとミッション！<small>バレずに達成できる？</small>',
   poolWord: 'ミッション', poolUnit: '個', resCount: '回の判定', quiet: true,
   pool: o => msPool(o).length,
   stats: () => ({ done: 0, caught: 0, spot: 0 }),
@@ -741,7 +741,7 @@ PMX.mission = {
     if (cur.phase === 'live') return head + '<div class="pm-body"><p class="pm-lead ol">ミッション進行中！</p><p class="pm-note">ふつうに飲んで話そう。<br>あやしい人がいたら「見破った！」<br>達成したら「達成した！」で名乗り出る</p><p class="ms-memo sm">' + MEMO_ICON + '<span>ミッションは自分のスマホのメモに。忘れたら「自分のミッション確認」</span></p>' + board + '</div>';
     if (cur.phase === 'checkWho') return head + '<div class="pm-body"><p class="pm-lead ol">ミッションを確認</p><p class="pm-ask">確認する人をタップ（本人だけ見てね）</p>' + pxChips(pxAll(), null, 'check') + '</div>';
     if (cur.phase === 'claimWho') return head + '<div class="pm-body"><p class="pm-lead ol">達成した人は？</p><p class="pm-ask">名乗り出た人をタップ</p>' + pxChips(pxAll(), null, 'claim') + '</div>';
-    if (cur.phase === 'claimShow') return head + '<div class="pm-body"><p class="px-for">' + pmName(cur.w) + ' のミッションは…</p><p class="ms-card open">' + esc(msOf(cur.w).t) + '</p><p class="pm-lead ol">ちゃんと達成してた？</p><p class="pm-note">みんなで判定！ 認めたら、' + esc(pname(cur.w)) + ' 以外の全員が1DON</p></div>';
+    if (cur.phase === 'claimShow') return head + '<div class="pm-body"><p class="px-for">' + pmName(cur.w) + ' のミッションは…</p><p class="ms-card open">' + esc(msOf(cur.w).t) + '</p><p class="pm-lead ol">ちゃんと達成してた？</p><p class="pm-note">みんなで判定！ 認めたら、' + esc(pname(cur.w)) + ' 以外の全員が1杯</p></div>';
     if (cur.phase === 'accBy') return head + '<div class="pm-body"><p class="pm-lead ol">見破った人は？</p><p class="pm-ask">「見破った！」と言った人をタップ</p>' + pxChips(pxAll(), null, 'by') + '</div>';
     if (cur.phase === 'accWho') return head + '<div class="pm-body"><p class="px-for">' + pmName(cur.by) + ' が見破った！</p><p class="pm-lead ol">あやしいのはだれ？</p>' + pxChips(pxOthers(cur.by), null, 'who') + '</div>';
     if (cur.phase === 'accSay') return head + '<div class="pm-body"><p class="pm-lead ol">ミッションを予想して！</p><p class="pm-note">' + pmName(cur.by) + ' は、' + pmName(cur.w) + ' のミッションを<br>声に出して言ってね</p><p class="pm-note">言えたら、' + esc(pname(cur.w)) + ' だけが<br>答え合わせをする</p></div>';
@@ -753,8 +753,8 @@ PMX.mission = {
     if (cur.phase === 'accRes') {
       const hit = cur.ev === 'caught';
       return head + '<div class="pm-body"><p class="gk-res ' + (hit ? 'ok' : 'ng') + ' ol">' + (hit ? '見破った！' : 'ハズレ！') + '</p>' +
-        (hit ? '<p class="px-for">' + pmName(cur.w) + ' のミッションは</p><p class="ms-card open">' + esc(msOf(cur.w).t) + '</p><p class="pm-ask">' + esc(pname(cur.w)) + ' が1DON。全員のミッションを配り直すよ</p>'
-          : '<p class="pm-note">' + pmName(cur.w) + ' のミッションはまだヒミツ</p><p class="pm-ask">まちがえた ' + esc(pname(cur.by)) + ' が1DON</p>') + '</div>';
+        (hit ? '<p class="px-for">' + pmName(cur.w) + ' のミッションは</p><p class="ms-card open">' + esc(msOf(cur.w).t) + '</p><p class="pm-ask">' + esc(pname(cur.w)) + ' が1杯。全員のミッションを配り直すよ</p>'
+          : '<p class="pm-note">' + pmName(cur.w) + ' のミッションはまだヒミツ</p><p class="pm-ask">まちがえた ' + esc(pname(cur.by)) + ' が1杯</p>') + '</div>';
     }
     return head;
   },
@@ -764,7 +764,7 @@ PMX.mission = {
     if (cur.phase === 'peek') return pxRow(cur.peek.open ? pxPeekNextBtn('覚えた！ スタート ▶', cur.peek.check || cur.peek.newm ? '覚えた！ もどる ▶' : '') : pxPeekOpenBtn());
     if (cur.phase === 'live') return pxRow(pxBtn('checkWho', '自分の<span class="sub">ミッション確認</span>', 'white small') + pxBtn('accBy', '見破った！', 'big main pink grow') + pxBtn('claimWho', '達成<span class="sub">した！</span>', 'cyan small'));
     if (['checkWho', 'claimWho', 'accBy', 'accWho'].includes(cur.phase)) return pxRow(msBack());
-    if (cur.phase === 'claimShow') return pxRow(pxBtn('cno', 'できてない<span class="sub">本人が1DON</span>', 'white small') + pxBtn('cyes', '認める！', 'big main grow'));
+    if (cur.phase === 'claimShow') return pxRow(pxBtn('cno', 'できてない<span class="sub">本人が1杯</span>', 'white small') + pxBtn('cyes', '認める！', 'big main grow'));
     if (cur.phase === 'accSay') return pxRow(msBack() + pxBtn('say', '言った！ 答え合わせ', 'big main grow'));
     if (cur.phase === 'accCheck' && !cur.open && roomOnline(cur.w)) return pxRow(msBack() + pxBtn('aopen', '親のスマホで<span class="sub">確かめる</span>', 'white small'));
     if (cur.phase === 'accCheck') return pxRow(!cur.open ? pxBtn('aopen', esc(pname(cur.w)) + 'です。見る！', 'big main pulse') : pxBtn('ang', 'ハズレ', 'white big') + pxBtn('aok', '当たってた', 'big main pink grow'));
@@ -800,8 +800,8 @@ PMX.mission = {
     if ((a === 'cyes' || a === 'cno') && cur.phase === 'claimShow') {
       const w = cur.w;
       G.pm.need = a === 'cyes' ? pxAll() : [w];   /* a mission done: everyone gets a new one */
-      if (a === 'cyes') { cur.ev = 'done'; G.players[w].done++; G.players[w].medal++; SE.play('fanfare'); telop('ミッション達成！<small>' + esc(pname(w)) + ' 以外の全員が1DON ・ 全員のミッションを配り直し</small>', '', 1800); pmNext(pxCups(pxOthers(w)), true); }
-      else { cur.ev = 'no'; SE.play('bubuu'); telop('認められず…<small>' + esc(pname(w)) + ' が1DON</small>', 'red', 1500); pmNext(pxCups([w]), false); }
+      if (a === 'cyes') { cur.ev = 'done'; G.players[w].done++; G.players[w].medal++; SE.play('fanfare'); telop('ミッション達成！<small>' + esc(pname(w)) + ' 以外の全員が1杯 ・ 全員のミッションを配り直し</small>', '', 1800); pmNext(pxCups(pxOthers(w)), true); }
+      else { cur.ev = 'no'; SE.play('bubuu'); telop('認められず…<small>' + esc(pname(w)) + ' が1杯</small>', 'red', 1500); pmNext(pxCups([w]), false); }
       return;
     }
     if (a === 'by' && cur.phase === 'accBy' && p != null) { cur.by = p; cur.phase = 'accWho'; SE.play('select'); pxSave(); return; }
@@ -876,7 +876,7 @@ PMX.uso = {
     }
     if (m.a === 'vote' && typeof m.up === 'boolean' && cur.drawer !== p && (cur.phase === 'talk' || cur.phase === 'vote')) { usVotes()[p] = m.up; SE.play('tap'); pxSave('keep'); }
   },
-  tag: '話す', hint: 'ホントかウソか、外した人は <b>1DON</b>', intro: '<span class="tl-ic">' + THUMB(true) + '</span>ウソかホントか！<small>その話、信じる？</small>',
+  tag: '話す', hint: 'ホントかウソか、外した人は <b>1杯</b>', intro: '<span class="tl-ic">' + THUMB(true) + '</span>ウソかホントか！<small>その話、信じる？</small>',
   poolWord: 'お題', poolUnit: '個', resCount: '話',
   pool: o => usPool(o).length,
   stats: () => ({ told: 0, fool: 0, miss: 0 }),
@@ -903,7 +903,7 @@ PMX.uso = {
     if (cur.phase === 'vote') return head + '<div class="pm-big"><p class="us-topic open">' + esc(q.t) + '</p><p class="pm-lead ol">せーので親指！</p><div class="us-thumbs big"><span>' + THUMB(true) + '<b>ホント</b></span><span>' + THUMB(false) + '<b>ウソ</b></span></div><p class="pm-note">全員そろえて出したら、答え合わせ</p>' + usVoteLine() + '</div>';
     const others = pxOthers(p), fool = cur.sel.length === others.length;
     return head + '<div class="pm-body"><p class="us-ans ' + (cur.truth ? 'true' : 'lie') + ' ol">' + (cur.truth ? 'ホント！' : 'ウソ！') + '</p><p class="us-topic open sm">' + esc(q.t) + '</p>' +
-      '<p class="pm-ask">' + (cur.truth ? '「ウソ」' : '「ホント」') + 'に親指を出した人（外した人）をタップ → 1DON</p>' + pxChips(others, cur.sel, 'sel', '1DON') +
+      '<p class="pm-ask">' + (cur.truth ? '「ウソ」' : '「ホント」') + 'に親指を出した人（外した人）をタップ → 1杯</p>' + pxChips(others, cur.sel, 'sel', '1杯') +
       (fool ? '<p class="pm-ask gold">全員だまされた！ ' + esc(pname(p)) + ' に勲章</p>' : '') + '</div>';
   },
   dock() {
@@ -977,14 +977,14 @@ if (PLUS_OPEN) GUIDE.splice(Math.max(0, GUIDE.findIndex(x => x.k === 'plus') + 1
   '<p class="gd-lead">タイトル画面の下の段、<b>4つの新モード</b>です。どれもスマホ1台で遊べます。「こっそり見る」場面では、名前が出た人にスマホを渡してね。</p>' +
   gCard('ニセ画伯（3人から）', '<p>「お題を配る！」でスマホを回して、1人ずつお題を見ます。<b>1人だけお題を知らない「ニセ画伯」</b>がいます（ジャンルだけ分かる）。</p>' +
     '<p>1人1筆ずつ、2周で1枚の絵を描きます。<b>指を離したら次の人</b>。描き終わったら、せーので<b>ニセ画伯だと思う人を指さし</b>。</p>' +
-    '<p>見破られたらニセ画伯が1DON。ただし、ニセ画伯がお題を当てたら逆転。逃げ切ったら<b>ニセ画伯以外の全員が1DON</b>。描いた絵は保存できます。</p>', 1) +
+    '<p>見破られたらニセ画伯が1杯。ただし、ニセ画伯がお題を当てたら逆転。逃げ切ったら<b>ニセ画伯以外の全員が1杯</b>。描いた絵は保存できます。</p>', 1) +
   gCard('大喜利グランプリ（4人から）', '<p><b>全員が自分のスマホで参加</b>します（親のスマホで遊べるのは1人だけ）。お題が出たら、<b>書けた人から「回答する」</b>。押した順に1つずつ発表されます。</p>' +
-    '<p>回答した人以外が<b>「面白い！」</b>で点を入れて、合計<b>10点で IPPON</b> → 勲章。持ち点は1回答につき4人5点・5人4点・6〜8人3点。<b>0点の回答</b>は1DON。親のスマホの「お題を終わる」で次のお題へ。</p>', 2) +
+    '<p>回答した人以外が<b>「面白い！」</b>で点を入れて、合計<b>10点で IPPON</b> → 勲章。持ち点は1回答につき4人5点・5人4点・6〜8人3点。<b>0点の回答</b>は1杯。親のスマホの「お題を終わる」で次のお題へ。</p>', 2) +
   gCard('しれっとミッション（3人から）', '<p>全員が<b>秘密のミッション</b>を1つ持ちます（例：だれかに「それな」と言わせる）。あとはふつうに飲んで話すだけ。</p>' +
-    '<p>達成したら<b>「達成した！」</b>で名乗り出て、みんなが認めたら本人以外の全員が1DON。達成か見破りが出たら、<b>全員のミッションを配り直し</b>ます。あやしい人がいたら<b>「見破った！」</b>→ ミッションを予想して言う → 本人だけが答え合わせ。当たりなら本人、ハズレなら見破った人が1DON。</p>' +
+    '<p>達成したら<b>「達成した！」</b>で名乗り出て、みんなが認めたら本人以外の全員が1杯。達成か見破りが出たら、<b>全員のミッションを配り直し</b>ます。あやしい人がいたら<b>「見破った！」</b>→ ミッションを予想して言う → 本人だけが答え合わせ。当たりなら本人、ハズレなら見破った人が1杯。</p>' +
     '<p>ミッションを見たら、<b>自分のスマホのメモにこっそり書いておく</b>と忘れません。忘れたら「自分のミッション確認」で、本人だけ見られます。</p>', 3) +
   gCard('ウソかホントか（2人から）', '<p>番の人だけがスマホを見ます。お題と、<b>「ホントの話」か「ウソの話」かの指示</b>が出ます。</p>' +
-    '<p>30秒で話したら、全員せーので<b>親指を上（ホント）か下（ウソ）</b>。答え合わせで<b>外した人が1DON</b>。全員だませたら、話した人に勲章。</p>', 4) +
+    '<p>30秒で話したら、全員せーので<b>親指を上（ホント）か下（ウソ）</b>。答え合わせで<b>外した人が1杯</b>。全員だませたら、話した人に勲章。</p>', 4) +
   gTip('勲章は、IPPON・逃げ切り・ミッション達成などでもらえます。席の右上に出て、結果発表でも数えます。') +
   (ROOM_ON ? gCard('みんなのスマホで参加（プレミアム）', '<p>この4つのモードは、<b>友だちが自分のスマホで参加</b>できます。ゲーム画面の右上の「参加」を押すと、QRコードと4文字の合言葉が出ます。友だちはカメラで読むか、タイトル画面の「参加」で合言葉を入れて、自分の名前を選ぶだけ。<b>参加は無料</b>です。</p>' +
     '<p>お題・ミッション・回答の入力・投票が、それぞれのスマホに出ます。スマホを持っていない人は、今までどおり親のスマホを回して遊べます。</p>', 5) : '')
@@ -1040,7 +1040,7 @@ function koReveal() {
   step();
 }
 PMX.koi = {
-  tag: '答える', tag2: '聞く', icon: HEART_SVG, hint: '答えるか、DONか。いい話には <b>♡</b>', intro: HEART_SVG + '暴露トーク！<small>答えるか、DONか</small>',
+  tag: '答える', tag2: '聞く', icon: HEART_SVG, hint: '答えるか、飲むか。いい話には <b>♡</b>', intro: HEART_SVG + '暴露トーク！<small>答えるか、飲むか</small>',
   poolWord: '質問', poolUnit: '問', resCount: '問',
   pool: o => koPool(o).length,
   stats: () => ({ more: 0, votes: 0 }),
@@ -1072,8 +1072,8 @@ PMX.koi = {
     if (cur.phase === 'pick') return head + '<div class="pm-body"><p class="pm-ask">' + esc(pname(a)) + '、' + esc(pname(p)) + ' に聞く質問をタップ</p><div class="ko-picks' + (anim === 'pick' ? ' enter' : '') + '">' +
       cur.opts.map((id, i) => { const q = koQ(id); return '<button type="button" class="ko-pick g-' + q.g + (cur.pk === i ? ' sel' : '') + '" data-g="x-pk" data-i="' + i + '" aria-pressed="' + (cur.pk === i) + '"><span class="ko-pt">' + KO_TYPE[q.t] + ' ' + koDepth(q.lv) + '</span><span class="ko-pq">' + esc(q.q) + '</span></button>'; }).join('') + '</div></div>';
     const q = koQ(cur.q);
-    if (cur.phase === 'q' && q.t === 'ask') return head + '<div class="pm-body"><p class="ko-who">' + pmName(p) + ' が答える</p>' + koCard(q, '<p class="ko-rule">' + esc(pname(a)) + '、読み上げて！ 答えたくなければパス（1DON）</p>', anim === 'q' ? 'enter' : '') + '</div>';
-    if (cur.phase === 'more') return head + '<div class="pm-body"><p class="ko-who">もうひと声！</p>' + koCard(q, '', 'small') + '<div class="ko-card face more g-' + q.g + (anim === 'more' ? ' enter' : '') + '"><span class="ko-tag">もうひと声</span><p class="ko-q">' + esc(q.more[cur.mi]) + '</p><p class="ko-rule">答えるか、0.5DONか</p></div></div>';
+    if (cur.phase === 'q' && q.t === 'ask') return head + '<div class="pm-body"><p class="ko-who">' + pmName(p) + ' が答える</p>' + koCard(q, '<p class="ko-rule">' + esc(pname(a)) + '、読み上げて！ 答えたくなければパス（1杯）</p>', anim === 'q' ? 'enter' : '') + '</div>';
+    if (cur.phase === 'more') return head + '<div class="pm-body"><p class="ko-who">もうひと声！</p>' + koCard(q, '', 'small') + '<div class="ko-card face more g-' + q.g + (anim === 'more' ? ' enter' : '') + '"><span class="ko-tag">もうひと声</span><p class="ko-q">' + esc(q.more[cur.mi]) + '</p><p class="ko-rule">答えるか、半分飲むか</p></div></div>';
     if (cur.phase === 'heart') {
       const canMore = q.more && q.more.length && !cur.md;
       return head + '<div class="pm-body">' + koCard(q, '', 'small') + '<p class="pm-lead ol">いい話だった？</p><p class="pm-note">よかったら「♡いい話！」。' + (canMore ? 'もっと聞きたければ「もうひと声！」' : '') + '</p>' +
@@ -1081,8 +1081,8 @@ PMX.koi = {
     }
     if (cur.phase === 'q') {
       const pt = q.t === 'point';
-      return head + '<div class="pm-body">' + koCard(q, '<p class="ko-rule">' + (pt ? 'せーので一斉に指さし！ いちばん指された人が1DON。指した理由も1人ずつ' : esc(pname(p)) + ' から1人ずつ答える。答えられなかった人が1DON') + '</p>', anim === 'q' ? 'enter' : '') +
-        '<p class="pm-ask">' + (pt ? 'いちばん指された人をタップ' : '答えられなかった・パスした人をタップ') + '</p>' + pxChips(pxAll(), cur.sel, 'sel', '1DON') + '</div>';
+      return head + '<div class="pm-body">' + koCard(q, '<p class="ko-rule">' + (pt ? 'せーので一斉に指さし！ いちばん指された人が1杯。指した理由も1人ずつ' : esc(pname(p)) + ' から1人ずつ答える。答えられなかった人が1杯') + '</p>', anim === 'q' ? 'enter' : '') +
+        '<p class="pm-ask">' + (pt ? 'いちばん指された人をタップ' : '答えられなかった・パスした人をタップ') + '</p>' + pxChips(pxAll(), cur.sel, 'sel', '1杯') + '</div>';
     }
     if (cur.phase === 'vote') {
       if (!cur.peek.open) return head + pxPeekCover('だれに入れたかは、だれにも分からない');
@@ -1096,7 +1096,7 @@ PMX.koi = {
       const t = cur.tally[i], on = steps - 1 - i < cur.shown;
       rows += '<li class="ko-rank' + (on ? ' on' : '') + (done && top.includes(t.p) ? ' top' : '') + '"><b>' + (1 + cur.tally.filter(x => x.n > t.n).length) + '位</b>' + (on ? pmName(t.p) + '<i>' + t.n + '票</i>' : '<span class="ko-hide">？？？</span>') + '</li>';
     }
-    const res = !done ? '' : koSplit() ? '<p class="pm-ask gold">意見が割れた！ だれもくらわない</p>' : q.k === 'praise' ? '<p class="pm-ask gold">' + top.map(x => esc(pname(x))).join('・') + ' に ♡</p>' : '<p class="pm-ask">' + top.map(x => esc(pname(x))).join('・') + ' が1DON</p>';
+    const res = !done ? '' : koSplit() ? '<p class="pm-ask gold">意見が割れた！ だれも飲まない</p>' : q.k === 'praise' ? '<p class="pm-ask gold">' + top.map(x => esc(pname(x))).join('・') + ' に ♡</p>' : '<p class="pm-ask">' + top.map(x => esc(pname(x))).join('・') + ' が1杯</p>';
     return head + '<div class="pm-body">' + koCard(q, '', 'small') + '<ol class="ko-ranks">' + rows + '</ol>' + res + '</div>';
   },
   dock() {
@@ -1104,8 +1104,8 @@ PMX.koi = {
     if (cur.phase === 'before') return pmLocked() ? pxRow(pxBtn('end', '結果発表へ')) : pxRow(pxBtn('flip', '質問をめくる！', 'big main pulse pink'));
     if (cur.phase === 'pick') return pxRow(pxBtn('re', '2枚とも<span class="sub">入れかえ' + (cur.re ? '済み' : '（1回）') + '</span>', 'white small', cur.re ? ' disabled' : '') + pxBtn('go', cur.pk == null ? '質問をタップ' : 'これにする！', 'big main grow', cur.pk == null ? ' disabled' : ''));
     const q = koQ(cur.q), last = pmLast() ? '結果発表へ！' : '次へ ▶';
-    if (cur.phase === 'q' && q.t === 'ask') return pxRow(pxBtn('pass', 'パス<span class="sub">1DON</span>', 'white small') + pxBtn('ok', '答えた！', 'big main grow'));
-    if (cur.phase === 'more') return pxRow(pxBtn('mhalf', 'パス<span class="sub">0.5DON</span>', 'white small') + pxBtn('mok', '答えた！', 'big main grow'));
+    if (cur.phase === 'q' && q.t === 'ask') return pxRow(pxBtn('pass', 'パス<span class="sub">1杯飲む</span>', 'white small') + pxBtn('ok', '答えた！', 'big main grow'));
+    if (cur.phase === 'more') return pxRow(pxBtn('mhalf', '半分<span class="sub">飲む</span>', 'white small') + pxBtn('mok', '答えた！', 'big main grow'));
     if (cur.phase === 'heart') {
       const canMore = q.more && q.more.length && !cur.md;
       return pxRow((canMore ? pxBtn('more', 'もうひと声！', 'cyan small') : '') + pxBtn('heart', (cur.heart ? '♡ 送った' : '♡いい話！'), (cur.heart ? 'pink' : 'white') + ' small', cur.heart ? ' aria-pressed="true"' : '') + pxBtn('next', last, 'big main'));

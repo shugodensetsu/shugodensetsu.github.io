@@ -379,7 +379,7 @@ function gsOg(b) {
     const same = gsSeen.k === key, from = same ? Math.min(gsSeen.lv, lv) : 0;
     gsSeen = { k: key, lv };
     const per = okInt(b.per, 1, 5) ? b.per : 3, my = okInt(a.my, 0, 5) ? a.my : 0, judge = b.ph === 'judge' && r == null, vote = judge && !a.me && !a.done;
-    const st = r === 'ippon' ? '<b>IPPON！</b>' : r != null ? '<b>' + r + '</b>点' + (r === 0 ? ' ・ スベった… <b>1DON</b>' : '')
+    const st = r === 'ippon' ? '<b>IPPON！</b>' : r != null ? '<b>' + r + '</b>点' + (r === 0 ? ' ・ スベった… <b>1杯</b>' : '')
       : '<b>' + lv + '</b> / 10点 ・ ' + ogLeftHTML(gsEnd);
     /* one line under the stage and the button row stay put from judging to the result, so the meter does not move */
     const say = wait ? wait : '<p class="og-say">' + (a.me ? (judge ? 'あなたの回答を判定中…' : 'あなたの回答の結果！') : judge ? (a.done ? '持ち点を使い切りました' : '6秒以内に「面白い！」で点を入れよう') : my ? 'あなたは ' + my + '点 入れました' : '結果発表！') + '</p>';
@@ -429,7 +429,7 @@ function gsView(b, p) {
       return '<div class="gs-body">' + topic + '<p class="pm-lead ol">' + (b.ph === 'ans' ? '答え合わせ！' : 'みんなが投票中…') + '</p></div>';
     }
     const voted = b.vote === true ? 'up' : b.vote === false ? 'down' : '';
-    if (b.ph === 'ans') return '<div class="gs-body">' + topic + '<p class="us-ans ' + (b.tr ? 'true' : 'lie') + ' ol">' + (b.tr ? 'ホント！' : 'ウソ！') + '</p><p class="pm-lead ol">' + (voted ? (b.hit ? '当たり！' : 'ハズレ… 1DON') : '投票しなかった') + '</p></div>';
+    if (b.ph === 'ans') return '<div class="gs-body">' + topic + '<p class="us-ans ' + (b.tr ? 'true' : 'lie') + ' ol">' + (b.tr ? 'ホント！' : 'ウソ！') + '</p><p class="pm-lead ol">' + (voted ? (b.hit ? '当たり！' : 'ハズレ… 1杯') : '投票しなかった') + '</p></div>';
     return '<div class="gs-body">' + (b.who ? '<p class="px-for">' + esc(gStr(b.who, 24)) + ' のお話</p>' : '') + topic + (b.ph === 'talk' && okInt(b.left, 0, 99) ? '<p class="us-clock sm" id="gsClock">' + b.left + '</p>' : '') +
       '<p class="pm-lead ol">' + (b.ph === 'secret' ? 'お題を見ています…' : 'その話、ホント？ ウソ？') + '</p>' +
       (b.ph === 'secret' ? '' : '<div class="us-thumbs big gs-vote"><button type="button" class="' + (voted === 'up' ? 'sel' : '') + '" data-gs="usup" aria-pressed="' + (voted === 'up') + '">' + THUMB(true) + '<b>ホント</b></button><button type="button" class="' + (voted === 'down' ? 'sel' : '') + '" data-gs="usdown" aria-pressed="' + (voted === 'down') + '">' + THUMB(false) + '<b>ウソ</b></button></div>' +

@@ -45,9 +45,6 @@ button:disabled{cursor:not-allowed; opacity:.5}
 .app.covered .bg-burst{visibility:hidden; animation-play-state:paused}
 .app.covered .bg-dots, .app.covered .screen{visibility:hidden}
 .brand, .se-btn{white-space:nowrap}
-/* the top bar is only so wide: on phones the name is cut to DON!!でん, the full name comes back when there is room */
-.brand{min-width:0; overflow:hidden}
-@media (max-width: 479px){ .brand .brand-p{display:none} }
 /* narrow phones (360px Android and the like): everything in the top bar stays on one line */
 @media (max-width: 384px){
   .topbar{gap:6px; padding-inline:10px}
@@ -123,10 +120,6 @@ button:disabled{cursor:not-allowed; opacity:.5}
 .logo span.go{color:var(--pink); font-size:1.14em}
 .logo span.bang{margin-inline:-.06em}
 .logo span.lg2{color:var(--cyan)}
-/* two lines: DON!!でん, then a smaller パーティー */
-.logo{flex-wrap:wrap}
-.logo .br{flex-basis:100%; height:0}
-.logo span.sub{font-size:.6em; margin-top:.08em}
 @keyframes letterIn{from{transform:translateY(-80px) scale(.3); opacity:0} to{transform:none; opacity:1}}
 @keyframes wob{0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-6px) rotate(-3deg)}}
 .t-tag{margin:0; display:inline-block; background:var(--pink); color:var(--white); border:3px solid var(--ink); border-radius:12px; padding:4px 14px; font-weight:800; font-size:min(16px, 2.3cqh); transform:rotate(-3deg); box-shadow:0 4px 0 var(--ink)}
@@ -201,7 +194,10 @@ button:disabled{cursor:not-allowed; opacity:.5}
 .mix-row button[aria-pressed="true"] small{color:var(--ink)}
 #mix-lively[aria-pressed="true"]{background:var(--yellow)}
 #mixPanel .p-h{flex-wrap:nowrap; white-space:nowrap}
+.unit-sel{margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800}
+.unit-sel select{appearance:none; -webkit-appearance:none; font:inherit; font-size:13px; font-weight:800; color:var(--ink); background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23150733' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center / 10px 6px;
   border:2.5px solid var(--ink); border-radius:999px; padding:2px 24px 2px 10px; box-shadow:0 2px 0 var(--ink); cursor:pointer}
+.unit-sel select:focus-visible{outline:3px solid var(--cyan); outline-offset:2px}
 .g-unit{text-shadow:none; -webkit-text-stroke:0; paint-order:normal; display:inline-block; margin-left:6px; font-family:var(--f-body); font-size:11px; font-weight:800; color:var(--ink); background:var(--lime); border-radius:999px; padding:1px 7px; vertical-align:3px}
 @media (max-width: 420px){ .g-top.has-pend .g-unit{display:none} }
 /* the top row of the game never wraps (a two-line 「？ 遊び方」 was cut off at the top); on the narrowest phones the 1杯 badge makes room */
@@ -444,6 +440,16 @@ button:disabled{cursor:not-allowed; opacity:.5}
 .shot-opt input{width:20px; height:20px; accent-color:var(--pink); margin:0}
 .shot-hint{margin:0; font-size:13px; font-weight:800; color:var(--pink); line-height:1.5}
 .dialog-acts .grow{flex:1}
+.age-ov{z-index:95; background:radial-gradient(circle at 50% 40%, #3a1d88 0, var(--bg-deep) 75%)}
+.age-terms{display:block; margin-top:6px; font-size:12px; color:var(--ink-muted)}
+.age-terms a{color:var(--pink)}
+.age-box{max-width:360px; align-items:center; text-align:center; gap:14px; padding:24px 20px 20px}
+.age-box h2{font-size:24px}
+.age-box p{font-weight:700; line-height:1.65; color:var(--ink-muted)}
+.age-box .dialog-acts{align-self:stretch}
+.age-mark{width:92px; height:92px; border-radius:50%; background:var(--yellow); border:4px solid var(--ink); box-shadow:0 5px 0 var(--ink); display:grid; place-content:center; line-height:1; transform:rotate(-6deg)}
+.age-mark b{font-family:var(--f-display); font-weight:400; font-size:40px; color:var(--ink)}
+.age-mark small{font-weight:800; font-size:12px; color:var(--ink)}
 
 /* ---------- 「誰が飲む？」「誰を指名する？」: choose the drinkers, then drink or use a special rule ---------- */
 .decide{gap:10px}
@@ -1425,7 +1431,7 @@ button:disabled{cursor:not-allowed; opacity:.5}
 .glass{width:28px; height:39px; flex:none; overflow:visible}
 .glass.sm{width:12px; height:16px; vertical-align:-3px; margin-left:2px}
 .gl-bg{fill:#fffdf6}
-.gl-s{fill:#ff6fb5}
+.gl-s{fill:#ffaa1a}
 .gl-s.nw{transform-box:fill-box; transform-origin:50% 100%; animation:glFill .45s var(--d, 0s) cubic-bezier(.3,1.3,.5,1) both}
 .gl-s.nw.slow{animation:glFill .8s ease-in-out both}
 .mg-p.cupfx{animation:cupFx 1.1s cubic-bezier(.2,1.4,.4,1); z-index:2}
@@ -1433,7 +1439,7 @@ button:disabled{cursor:not-allowed; opacity:.5}
 @keyframes cupFx{0%{transform:scale(1)} 18%{transform:scale(1.22) rotate(-3deg); box-shadow:0 4px 0 var(--ink), 0 0 0 4px var(--yellow), 0 0 30px 12px rgba(255,216,61,.85)} 45%{transform:scale(1.1) rotate(2deg)} 100%{transform:none}}
 @keyframes cupNum{0%{transform:scale(1)} 30%{transform:scale(1.8); background:var(--yellow)} 100%{transform:scale(1)}}
 @keyframes glFill{from{transform:scaleY(0)} to{transform:none}}
-.gl-top{fill:#ffd3e8}
+.gl-top{fill:#fff6d6}
 .gl-mk{stroke:rgba(21,7,51,.55); stroke-width:1.3; stroke-linecap:round; fill:none}
 .gl-line{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linejoin:round}
 .gl-hi{stroke:rgba(255,255,255,.95); stroke-width:1.6; stroke-linecap:round; mix-blend-mode:screen}
@@ -1989,7 +1995,7 @@ textarea.field{min-height:90px; resize:vertical; line-height:1.6}
   .bg-burst, .tbl-felt::after, .deck, .tap-bubble, .t-card, .logo span, .pbtn.pulse, .seat.now, .seat.sel, .g-pend, .seat-flag, .gr-chip, .gr-left{animation:none !important}
   .app.shake, .app.shake-big, .bomb-box.shk, .tm-box.shk, .timer-ov.hurry::after, .sw-p.measuring .sw-time, .coach-ring, .gd-seat.tap::after{animation:none}
 }
-/* ---------- DON!!でんプレミアム: タイトルのモードボタン・プレミアム画面・王様ゲーム・恋バナ/暴露・新作ミニゲーム ---------- */
+/* ---------- 酒GO!!プレミアム: タイトルのモードボタン・プレミアム画面・王様ゲーム・恋バナ/暴露・新作ミニゲーム ---------- */
 .ic-crown, .ic-heart, .ic-dice{width:1.15em; height:1.15em; vertical-align:-.18em; flex:none}
 .pbtn.purple{background:var(--purple)}
 .t-modes{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px}
@@ -2915,13 +2921,16 @@ button.rp-pick{cursor:pointer}
   .rm-code b{font-size:30px}
   #joinBox{display:flex}
 }
+/* the narrowest sideways phones: the 1杯の量 label gives its room to the select */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 740px){ .s-setup .unit-sel > span{display:none} }
+@media (max-width: 400px){ .s-setup .p-h.long .unit-sel > span{display:none} }
 </style>
 
 <div class="app" id="shell" data-src>
   <div class="bg-burst" aria-hidden="true"></div>
   <div class="bg-dots" aria-hidden="true"></div>
   <header class="topbar">
-    <button type="button" class="brand ol" id="brandBtn" aria-label="タイトルへ"><span>DON!!でん</span><span class="brand-p">パーティー</span></button>
+    <button type="button" class="brand ol" id="brandBtn" aria-label="タイトルへ">__APP_NAME__</button>
     <div class="top-r">
       <button type="button" class="se-btn" id="bgmBtn" aria-pressed="true">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="mute" d="M3 3l18 18"/></svg>
@@ -2949,7 +2958,7 @@ button.rp-pick{cursor:pointer}
       <div class="t-cards" aria-hidden="true">
         <span class="t-card c-a"><b>撃</b></span><span class="t-card c-b"><b>安</b></span><span class="t-card c-back"><b>飲</b></span>
       </div>
-      <h1 class="logo" aria-label="__APP_NAME__"><span class="go" style="--i:0">D</span><span class="go" style="--i:1">O</span><span class="go" style="--i:2">N</span><span class="go bang" style="--i:3">!</span><span class="go bang" style="--i:4">!</span><span style="--i:5">で</span><span style="--i:6">ん</span><i class="br"></i><span class="lg2 sub" style="--i:7">パ</span><span class="lg2 sub" style="--i:8">ー</span><span class="lg2 sub" style="--i:9">テ</span><span class="lg2 sub" style="--i:10">ィ</span><span class="lg2 sub" style="--i:11">ー</span></h1>
+      <h1 class="logo" aria-label="__APP_NAME__"><span style="--i:0">酒</span><span class="go" style="--i:1">G</span><span class="go" style="--i:2">O</span><span class="go bang" style="--i:3">!</span><span class="go bang" style="--i:4">!</span><span class="lg2" style="--i:5">伝</span><span class="lg2" style="--i:6">説</span></h1>
       <p class="t-tag">引いたが最後！ 天国か、地獄か。</p>
       </div>
       <div class="t-actions">
@@ -2975,7 +2984,7 @@ button.rp-pick{cursor:pointer}
       </div>
       <footer class="t-foot">
         <button type="button" class="t-install" id="installBtn" hidden>＋ ホーム画面に追加</button>
-        <p class="fine"><span class="beta">試作版</span>予告なくアップデートすることがあります ・ <a href="https://shugodensetsu.github.io/terms.html" target="_blank" rel="noopener">利用規約</a> ・ <a href="https://shugodensetsu.github.io/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://shugodensetsu.github.io/tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a></p>
+        <p class="fine"><span class="beta">試作版</span>予告なくアップデートすることがあります ・ <a href="https://shugodensetsu.github.io/terms.html" target="_blank" rel="noopener">利用規約</a> ・ <a href="https://shugodensetsu.github.io/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a> ・ <a href="https://shugodensetsu.github.io/tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a><br>20歳未満の飲酒は法律で禁止。飲めない人はソフトドリンクでOK、無理に飲ませるのはやめましょう。</p>
       </footer>
     </section>
 
@@ -2995,7 +3004,7 @@ button.rp-pick{cursor:pointer}
       </div>
       <div class="panel" id="mixPanel">
         <div class="p-h"><span class="num-badge" id="mixNum">4</span><span id="mixHead">カードの出かた</span>
-</div>
+          <label class="unit-sel"><span>1杯の量</span><select id="unitSel" aria-label="1杯の量"></select></label></div>
         <div class="mix-row" id="mixGrid" role="group" aria-label="カードの出かた"></div>
       </div>
       <label class="coach-opt" id="coachRow"><input type="checkbox" id="coachOpt"><span>はじめての人向けに、1ターン目に操作の案内を出す</span></label>
@@ -3269,6 +3278,13 @@ button.rp-pick{cursor:pointer}
   <div class="ov center" id="joinOv" hidden><div class="dialog rm-box" id="joinBox" role="dialog" aria-modal="true" aria-labelledby="joinTitle"></div></div>
   <div class="ov center plus-ov" id="plusOv" hidden><div class="dialog plus-box" id="plusBox" role="dialog" aria-modal="true" aria-labelledby="plusTitle"></div></div>
 
+  <div class="ov center age-ov" id="ageOv" hidden>
+    <div class="dialog age-box" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+      <div class="age-mark" aria-hidden="true"><b>20</b><small>歳以上</small></div>
+      <h2 id="ageTitle">20歳以上ですか？</h2>
+      <p id="ageText"></p>
+      <div class="dialog-acts col" id="ageActs"></div>
+    </div>
   </div>
 
   <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>

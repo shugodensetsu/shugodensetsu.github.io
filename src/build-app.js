@@ -34,7 +34,7 @@ const cabData = () => {
 };
 let js = ['part-head.js', 'part-editor.js', 'part-game.js', 'part-modes.js', 'part-party.js', 'part-room.js', 'part-arcade.js', 'part-words.js', 'part-boot.js'].map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('').trimEnd()
   .replace('__SMP_DATA__', () => JSON.stringify(smpData))
-  .replace('__DECK_BEFORE_DON__', () => fs.readFileSync(path.join(dir, 'deck-before-don.json'), 'utf8').trim().replace(/</g, '\\u003c')).replace('__CAB_DATA__', () => JSON.stringify(cabData()));
+  .replace('__DECK_DON__', () => fs.readFileSync(path.join(dir, 'deck-don.json'), 'utf8').trim().replace(/</g, '\\u003c')).replace('__CAB_DATA__', () => JSON.stringify(cabData()));
 if (VERSION !== 'test' && js.includes('data:image/webp;base64')) throw new Error('the app build must not carry the private pictures');
 /* the play-count collector (server/collector.js): its address is STAT_URL in part-game.js, and the page may talk to that one origin only.
    A test build can point it at a local stand-in:  STAT_TEST=http://localhost:8787/v1/p node src/build-app.js test */
